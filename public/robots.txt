@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emariajes.com/sitemap.xml
