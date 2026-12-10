@@ -14,9 +14,9 @@ export const products = [
     color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-001-principal.jpg",
-      "moc-001-alternativa.jpg",
-      "moc-001-modelo.jpg",
+      "moc-001-principal.webp",
+      "moc-001-alternativa.webp",
+      "moc-001-modelo.webp",
     ]
   },
   {
