@@ -28,9 +28,9 @@ export const products = [
     color: "rosado", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-002-principal.jpg",
-      "moc-002-alternativa.jpg",
-      "moc-002-modelo.jpg",
+      "moc-002-principal.webp",
+      "moc-002-alternativa.webp",
+      "moc-002-modelo.webp",
     ]
   },
   {
@@ -42,9 +42,9 @@ export const products = [
     color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-003-principal.jpg",
-      "moc-003-alternativa.jpg",
-      "moc-003-modelo.jpg",
+      "moc-003-principal.webp",
+      "moc-003-alternativa.webp",
+      "moc-003-modelo.webp",
     ]
   },
   {
@@ -56,9 +56,9 @@ export const products = [
     color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-004-principal.jpg",
-      "moc-004-alternativa.jpg",
-      "moc-004-modelo.jpg",
+      "moc-004-principal.webp",
+      "moc-004-alternativa.webp",
+      "moc-004-modelo.webp",
     ]
   },
   {
@@ -70,9 +70,9 @@ export const products = [
     color: "marron", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-005-principal.jpg",
-      "moc-005-alternativa.jpg",
-      "moc-005-modelo.jpg",
+      "moc-005-principal.webp",
+      "moc-005-alternativa.webp",
+      "moc-005-modelo.webp",
     ]
   },
   {
@@ -84,9 +84,9 @@ export const products = [
     color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-006-principal.jpg",
-      "moc-006-alternativa.jpg",
-      "moc-006-modelo.jpg",
+      "moc-006-principal.webp",
+      "moc-006-alternativa.webp",
+      "moc-006-modelo.webp",
     ]
   },
   {
@@ -98,9 +98,9 @@ export const products = [
     color: "marron", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-007-principal.jpg",
-      "moc-007-alternativa.jpg",
-      "moc-007-modelo.jpg",
+      "moc-007-principal.webp",
+      "moc-007-alternativa.webp",
+      "moc-007-modelo.webp",
     ]
   },
   {
@@ -111,9 +111,9 @@ export const products = [
     category: "mostacilla", // recamadas | tela | lentejuela | religiosa | arahuaca | mostacilla | cuero | argollas
     color: "blanco", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     images: [
-      "moc-008-principal.jpg",
-      "moc-008-alternativa.jpg",
-      "moc-008-modelo.jpg",
+      "moc-008-principal.webp",
+      "moc-008-alternativa.webp",
+      "moc-008-modelo.webp",
     ]
   },
   {
@@ -125,9 +125,9 @@ export const products = [
     color: "marron", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-009-principal.jpg",
-      "moc-009-alternativa.jpg",
-      "moc-009-modelo.jpg",
+      "moc-009-principal.webp",
+      "moc-009-alternativa.webp",
+      "moc-009-modelo.webp",
     ]
   },
   {
@@ -139,9 +139,9 @@ export const products = [
     color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-010-principal.jpg",
-      "moc-010-alternativa.jpg",
-      "moc-010-modelo.jpg",
+      "moc-010-principal.webp",
+      "moc-010-alternativa.webp",
+      "moc-010-modelo.webp",
     ]
   },
   {
@@ -153,9 +153,9 @@ export const products = [
     color: "amarillo", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-011-principal.jpg",
-      "moc-011-alternativa.jpg",
-      "moc-011-modelo.jpg",
+      "moc-011-principal.webp",
+      "moc-011-alternativa.webp",
+      "moc-011-modelo.webp",
     ]
   },
   {
@@ -167,9 +167,9 @@ export const products = [
     color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-012-principal.jpg",
-      "moc-012-alternativa.jpg",
-      "moc-012-modelo.jpg",
+      "moc-012-principal.webp",
+      "moc-012-alternativa.webp",
+      "moc-012-modelo.webp",
     ]
   },
   {
@@ -181,8 +181,8 @@ export const products = [
     color: "amarillo", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-013-principal.jpg",
-      "moc-013-modelo.jpg",
+      "moc-013-principal.webp",
+      "moc-013-modelo.webp",
     ]
   },
   {
@@ -194,9 +194,9 @@ export const products = [
     color: "plateado", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-014-principal.png",
-      "moc-014-alternativa.png",
-      "moc-014-modelo.jpg",
+      "moc-014-principal.webp",
+      "moc-014-alternativa.webp",
+      "moc-014-modelo.webp",
     ]
   },
   {
@@ -208,9 +208,9 @@ export const products = [
     color: "verde", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-015-principal.jpg",
-      "moc-015-alternativa.jpg",
-      "moc-015-modelo.jpg",
+      "moc-015-principal.webp",
+      "moc-015-alternativa.webp",
+      "moc-015-modelo.webp",
     ]
   },
   {
@@ -222,10 +222,10 @@ export const products = [
     color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-016-principal.jpg",
-      "moc-016-alternativa.jpg",
-      "moc-016-modelo1.jpg",
-      "moc-016-modelo2.jpg",      
+      "moc-016-principal.webp",
+      "moc-016-alternativa.webp",
+      "moc-016-modelo1.webp",
+      "moc-016-modelo2.webp",      
     ]
   },
   {
@@ -237,9 +237,9 @@ export const products = [
     color: "multicolor", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-017-principal.jpg",
-      "moc-017-alternativa.jpg",
-      "moc-017-modelo.jpg",
+      "moc-017-principal.webp",
+      "moc-017-alternativa.webp",
+      "moc-017-modelo.webp",
     ]
   },
   {
@@ -251,10 +251,10 @@ export const products = [
     color: "azul", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-018-principal.jpg",
-      "moc-018-alternativa.jpg",
-      "moc-018-contexto.jpg",
-      "moc-018-modelo.jpg",
+      "moc-018-principal.webp",
+      "moc-018-alternativa.webp",
+      "moc-018-contexto.webp",
+      "moc-018-modelo.webp",
     ]
   },
   {
@@ -266,9 +266,9 @@ export const products = [
     color: "miel", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-019-principal.jpg",
-      "moc-019-alternativa.jpg",
-      "moc-019-modelo.jpg",
+      "moc-019-principal.webp",
+      "moc-019-alternativa.webp",
+      "moc-019-modelo.webp",
     ]
   },
   {
@@ -280,10 +280,10 @@ export const products = [
     color: "negro", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-020-principal.jpg",
-      "moc-020-alternativa.jpg",
-      "moc-020-modelo1.jpg",
-      "moc-020-modelo2.png",
+      "moc-020-principal.webp",
+      "moc-020-alternativa.webp",
+      "moc-020-modelo1.webp",
+      "moc-020-modelo2.webp",
     ]
   },
   {
@@ -295,9 +295,9 @@ export const products = [
     color: "blanco", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-021-principal.jpg",
-      "moc-021-alternativa.jpg",
-      "moc-021-modelo1.jpg",
+      "moc-021-principal.webp",
+      "moc-021-alternativa.webp",
+      "moc-021-modelo1.webp",
     ]
   },
   {
@@ -309,10 +309,10 @@ export const products = [
     color: "multicolor", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-022-principal.jpg",
-      "moc-022-alternativa.jpg",
-      "moc-022-modelo1.jpg",
-      "moc-022-modelo2.jpg",
+      "moc-022-principal.webp",
+      "moc-022-alternativa.webp",
+      "moc-022-modelo1.webp",
+      "moc-022-modelo2.webp",
     ]
   },
   {
@@ -324,9 +324,9 @@ export const products = [
     color: "marron", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-023-principal.png",
-      "moc-023-alternativa.png",
-      "moc-023-modelo.png",
+      "moc-023-principal.webp",
+      "moc-023-alternativa.webp",
+      "moc-023-modelo.webp",
     ]
   },
   {
@@ -338,9 +338,9 @@ export const products = [
     color: "negro", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-024-principal.png",
-      "moc-024-alternativa.png",
-      "moc-024-modelo.png",
+      "moc-024-principal.webp",
+      "moc-024-alternativa.webp",
+      "moc-024-modelo.webp",
     ]
   },
   {
@@ -352,9 +352,9 @@ export const products = [
     color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-025-principal.png",
-      "moc-025-alternativa.png",
-      "moc-025-modelo.png",
+      "moc-025-principal.webp",
+      "moc-025-alternativa.webp",
+      "moc-025-modelo.webp",
     ]
   },
   {
@@ -366,9 +366,9 @@ export const products = [
     color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-026-principal.png",
-      "moc-026-alternativa.png",
-      "moc-026-modelo.png",
+      "moc-026-principal.webp",
+      "moc-026-alternativa.webp",
+      "moc-026-modelo.webp",
     ]
   },
   {
@@ -380,10 +380,10 @@ export const products = [
     color: "multicolor", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-027-principal.png",
-      "moc-027-alternativa.png",
-      "moc-027-modelo1.png",
-      "moc-027-modelo2.png",
+      "moc-027-principal.webp",
+      "moc-027-alternativa.webp",
+      "moc-027-modelo1.webpg",
+      "moc-027-modelo2.webp",
     ]
   },
    {
@@ -395,9 +395,9 @@ export const products = [
     color: "rosado", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-028-principal.png",
-      "moc-028-alternativa.png",
-      "moc-028-modelo.png",
+      "moc-028-principal.webp",
+      "moc-028-alternativa.webp",
+      "moc-028-modelo.webp",
     ]
   },
   {
@@ -409,9 +409,9 @@ export const products = [
     color: "blanco", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-029-principal.png",
-      "moc-029-alternativa.png",
-      "moc-029-modelo.png",
+      "moc-029-principal.webp",
+      "moc-029-alternativa.webp",
+      "moc-029-modelo.webp",
     ]
   },
   {
@@ -423,10 +423,10 @@ export const products = [
     color: "gris", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-030-principal.png",
-      "moc-030-alternativa.png",
-      "moc-030-modelo1.png",
-      "moc-030-modelo2.png",
+      "moc-030-principal.webp",
+      "moc-030-alternativa.webp",
+      "moc-030-modelo1.webp",
+      "moc-030-modelo2.webp",
     ]
   },
   {
@@ -438,9 +438,9 @@ export const products = [
     color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-031-principal.png",
-      "moc-031-alternativa.png",
-      "moc-031-modelo.png",
+      "moc-031-principal.webp",
+      "moc-031-alternativa.webp",
+      "moc-031-modelo.webp",
     ]
   },
   {
@@ -452,9 +452,9 @@ export const products = [
     color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-032-principal.png",
-      "moc-032-alternativa.png",
-      "moc-032-modelo.png",
+      "moc-032-principal.webp",
+      "moc-032-alternativa.webp",
+      "moc-032-modelo.webp",
     ]
   },
   {
@@ -466,8 +466,8 @@ export const products = [
     color: "miel", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-033-principal.png",
-      "moc-033-alternativa.png",      
+      "moc-033-principal.webp",
+      "moc-033-alternativa.webp",      
     ]
   },
   {
@@ -479,9 +479,9 @@ export const products = [
     color: "multicolor", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-034-principal.png",
-      "moc-034-alternativa.png", 
-      "moc-034-modelo.png",     
+      "moc-034-principal.webp",
+      "moc-034-alternativa.webp", 
+      "moc-034-modelo.webp",     
     ]
   },
   {
@@ -493,9 +493,9 @@ export const products = [
     color: "negro", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
     available: true,
     images: [
-      "moc-035-principal.png",
-      "moc-035-alternativa.png", 
-      "moc-035-modelo.png",     
+      "moc-035-principal.webp",
+      "moc-035-alternativa.webp", 
+      "moc-035-modelo.webp",     
     ]
   },
   {
@@ -507,9 +507,9 @@ export const products = [
     color: "plateado", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel | vinotinto
     available: true,
     images: [
-      "moc-036-principal.png",
-      "moc-036-alternativa.png", 
-      "moc-036-modelo.png",     
+      "moc-036-principal.webp",
+      "moc-036-alternativa.webp", 
+      "moc-036-modelo.webp",     
     ]
   },
   {
@@ -521,9 +521,9 @@ export const products = [
     color: "vinotinto", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel | vinotinto
     available: true,
     images: [
-      "moc-037-principal.png",
-      "moc-037-alternativa.png", 
-      "moc-037-modelo.png",     
+      "moc-037-principal.webp",
+      "moc-037-alternativa.webp", 
+      "moc-037-modelo.webp",     
     ]
   },
   {
@@ -535,10 +535,10 @@ export const products = [
     color: "multicolor", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel | vinotinto
     available: true,
     images: [
-      "moc-038-principal.png",
-      "moc-038-alternativa.png", 
-      "moc-038-modelo1.png",
-      "moc-038-modelo2.png",     
+      "moc-038-principal.webp",
+      "moc-038-alternativa.webp", 
+      "moc-038-modelo1.webp",
+      "moc-038-modelo2.webp",     
     ]
   },
   {
@@ -550,10 +550,10 @@ export const products = [
     color: "multicolor", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel | vinotinto
     available: true,
     images: [
-      "moc-039-principal.png",
-      "moc-039-alternativa.png", 
-      "moc-039-modelo1.png",
-      "moc-039-modelo2.png",     
+      "moc-039-principal.webp",
+      "moc-039-alternativa.webp", 
+      "moc-039-modelo1.webp",
+      "moc-039-modelo2.webp",     
     ]
   },
   {
@@ -565,10 +565,10 @@ export const products = [
     color: "multicolor", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel | vinotinto
     available: true,
     images: [
-      "moc-040-principal.png",
-      "moc-040-alternativa.png", 
-      "moc-040-modelo1.png",
-      "moc-040-modelo2.png",     
+      "moc-040-principal.webp",
+      "moc-040-alternativa.webp", 
+      "moc-040-modelo1.webp",
+      "moc-040-modelo2.webp",     
     ]
   },
   {
@@ -580,9 +580,9 @@ export const products = [
     color: "verde", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel | vinotinto
     available: true,
     images: [
-      "moc-041-principal.png",
-      "moc-041-alternativa.png", 
-      "moc-041-modelo.png",    
+      "moc-041-principal.webp",
+      "moc-041-alternativa.webp", 
+      "moc-041-modelo.webp",    
     ]
   },
   {
@@ -594,9 +594,9 @@ export const products = [
     color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel | vinotinto
     available: true,
     images: [
-      "moc-042-principal.png",
-      "moc-042-alternativa.png", 
-      "moc-042-modelo.png",    
+      "moc-042-principal.webp",
+      "moc-042-alternativa.webp", 
+      "moc-042-modelo.webp",    
     ]
   },
   {
@@ -608,9 +608,9 @@ export const products = [
     color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel | vinotinto
     available: true,
     images: [
-      "moc-043-principal.png",
-      "moc-043-alternativa.png", 
-      "moc-043-modelo.png",    
+      "moc-043-principal.webp",
+      "moc-043-alternativa.webp", 
+      "moc-043-modelo.webp",    
     ]
   },
 ];
