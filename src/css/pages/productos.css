@@ -165,7 +165,6 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  border-radius: 12px;
   background-color: #f2e5dc;
 }
 
@@ -903,15 +902,16 @@
 
 /* Móviles: ajusta navegación, controles y cuadrícula. */
 @media (max-width:600px) {
-  .catalog-header .nav {
-    gap: 12px;
-    overflow-x: auto;
-    justify-content: flex-start;
-  }
 
   .catalog-header .nav__link {
     font-size: .7rem;
   }
+
+  .menu-toggle {
+        display: grid;
+        place-items: center;
+        margin-left: auto;
+    }
 
   .catalog-search {
     left: 5%;
@@ -1011,6 +1011,13 @@
     gap: 18px 12px;
   }
 
+
+/* Vista de lista: un producto por fila en smartphones */
+.products-grid.products-grid--list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+
   .products-cta__content {
     flex-direction: column;
     gap: 10px;
@@ -1030,5 +1037,76 @@
   .products-grid--list .product-card {
     grid-template-columns: 110px minmax(0, 1fr);
     gap: 10px;
+  }
+}
+
+/* ============================================================
+   MENÚ HAMBURGUESA - PÁGINA DE PRODUCTOS
+   ============================================================ */
+
+@media (max-width: 760px) {
+
+  /* Contenedor del encabezado */
+  .catalog-header .header__inner {
+    position: relative;
+    flex-wrap: nowrap;
+  }
+
+  /* Botón hamburguesa */
+  .catalog-header .menu-toggle {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+  }
+
+  /* Menú cerrado */
+  .catalog-header .nav {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+
+    width: 100%;
+    padding: 10px 20px;
+
+    background-color: var(--color-cream);
+    border-bottom: 1px solid var(--color-beige);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+
+    z-index: 30;
+
+    transition:
+      opacity var(--transition),
+      visibility var(--transition),
+      transform var(--transition);
+  }
+
+  /* Menú abierto */
+  .catalog-header .nav.nav--open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  /* Enlaces del menú */
+  .catalog-header .nav__link {
+    display: block;
+    width: 100%;
+    padding: 13px 5px;
+    text-align: left;
+    border-bottom: 1px solid rgba(107, 70, 54, 0.08);
+    font-size: 0.8rem;
   }
 }

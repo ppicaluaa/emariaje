@@ -63,12 +63,96 @@ export function initCartUI() {
 
       <footer class="cart-drawer__footer" id="cartFooter"></footer>
     </aside>
+
+    <!-- Modal de confirmación del carrito -->
+    <div class="cart-confirm-modal" id="cartConfirmModal" hidden>
+      <div
+        class="cart-confirm-modal__content"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="cartConfirmTitle"
+        aria-describedby="cartConfirmMessage"
+      >
+        <div class="cart-confirm-modal__icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+
+        <h2 id="cartConfirmTitle">¿Estás segura?</h2>
+
+        <p id="cartConfirmMessage">
+          Confirma esta operación.
+        </p>
+
+        <div class="cart-confirm-modal__actions">
+          <button
+            type="button"
+            class="cart-confirm-modal__cancel"
+            data-confirm-cancel
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="button"
+            class="cart-confirm-modal__accept"
+            data-confirm-accept
+          >
+            Confirmar
+          </button>
+        </div>
+      </div>
+    </div>
   `);
 
   const drawer = document.querySelector("#cartDrawer");
   const overlay = document.querySelector("#cartOverlay");
   const itemsContainer = document.querySelector("#cartItems");
   const footer = document.querySelector("#cartFooter");
+
+  // Referencias del modal de confirmación
+  const confirmModal = document.querySelector("#cartConfirmModal");
+  const confirmTitle = document.querySelector("#cartConfirmTitle");
+  const confirmMessage = document.querySelector("#cartConfirmMessage");
+  const confirmAccept = confirmModal.querySelector("[data-confirm-accept]");
+
+  let pendingCartAction = null;
+  let previousFocus = null;
+
+
+  // Abrir el modal de confirmación
+  function openConfirm({
+    title,
+    message,
+    confirmText,
+    onConfirm
+  }) {
+    previousFocus = document.activeElement;
+    pendingCartAction = onConfirm;
+
+    confirmTitle.textContent = title;
+    confirmMessage.textContent = message;
+    confirmAccept.textContent = confirmText;
+
+    confirmModal.hidden = false;
+
+    requestAnimationFrame(() => {
+      confirmModal.classList.add("is-visible");
+      confirmAccept.focus();
+    });
+  }
+
+
+  // Cerrar el modal
+  function closeConfirm(restoreFocus = true) {
+    confirmModal.classList.remove("is-visible");
+
+    confirmModal.hidden = true;
+    pendingCartAction = null;
+
+    if (restoreFocus && previousFocus?.isConnected) {
+      previousFocus.focus();
+    }
+  }
 
   function openCart() {
     renderCart();
@@ -227,9 +311,27 @@ export function initCartUI() {
     }
 
     const removeButton = event.target.closest("[data-remove]");
+
     if (removeButton) {
-      removeFromCart(removeButton.dataset.remove);
-      renderCart();
+      const productId = removeButton.dataset.remove;
+
+      const product = getCart().find(
+        (item) => item.id === productId
+      );
+
+      if (!product) return;
+
+      openConfirm({
+        title: "¿Eliminar este producto?",
+        message: `¿Deseas retirar "${product.name}" de tu carrito?`,
+        confirmText: "Sí, eliminar",
+
+        onConfirm: () => {
+          removeFromCart(productId);
+          renderCart();
+        }
+      });
+
       return;
     }
 
@@ -259,11 +361,47 @@ export function initCartUI() {
       return;
     }
 
-    const clearButton = event.target.closest("[data-cart-clear]");
+   const clearButton = event.target.closest("[data-cart-clear]");
+
     if (clearButton) {
-      if (window.confirm("¿Quieres eliminar todos los productos del carrito?")) {
-        clearCart();
-        renderCart();
+      openConfirm({
+        title: "¿Vaciar tu carrito?",
+        message: "¿Estás segura de que deseas eliminar todos los productos de tu carrito?",
+        confirmText: "Sí, vaciar carrito",
+
+        onConfirm: () => {
+          clearCart();
+          renderCart();
+        }
+      });
+
+      return;
+    }
+  });
+
+  // Acciones del modal de confirmación
+  confirmModal.addEventListener("click", (event) => {
+
+    // Cerrar al pulsar fuera de la ventana
+    if (event.target === confirmModal) {
+      closeConfirm();
+      return;
+    }
+
+    // Cancelar operación
+    if (event.target.closest("[data-confirm-cancel]")) {
+      closeConfirm();
+      return;
+    }
+
+    // Confirmar operación
+    if (event.target.closest("[data-confirm-accept]")) {
+      const action = pendingCartAction;
+
+      closeConfirm(false);
+
+      if (action) {
+        action();
       }
     }
   });
@@ -271,11 +409,19 @@ export function initCartUI() {
   overlay.addEventListener("click", closeCart);
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" &&
-        drawer.getAttribute("aria-hidden") === "false") {
-      closeCart();
-    }
-  });
+
+  if (event.key === "Escape" && !confirmModal.hidden) {
+    closeConfirm();
+    return;
+  }
+
+  if (
+    event.key === "Escape" &&
+    drawer.getAttribute("aria-hidden") === "false"
+  ) {
+    closeCart();
+  }
+});
 
   window.addEventListener("cartUpdated", renderCart);
 }

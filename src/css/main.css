@@ -1811,19 +1811,7 @@ h2 {
         visibility: visible;
         transform: translateY(0);
     }
-
-    .catalog-header .nav {
-        position: static;
-        flex-direction: row;
-        align-items: center;
-        padding: 0;
-        background: transparent;
-        border-bottom: 0;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-    }
-
+   
     .nav__link {
         padding: 13px 5px;
         border-bottom: 1px solid rgba(107, 70, 54, 0.08);

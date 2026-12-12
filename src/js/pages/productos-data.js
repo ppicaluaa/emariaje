@@ -613,4 +613,133 @@ export const products = [
       "moc-043-modelo.webp",    
     ]
   },
+  {
+    id: "moc-044",
+    name: "Mochila Con Argollas",
+    description: "Mochila artesanal con tejido detallado y argollas decorativas que aportan un estilo moderno y original.",
+    price: 165000, // Escribe el precio en pesos colombianos, por ejemplo: 250000
+    category: "argollas", // recamadas | tela | lentejuela | religiosa | arahuaca | mostacilla | argollas | cuero
+    color: "plateado", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
+    available: true,
+    images: [
+      "moc-044-principal.webp",
+      "moc-044-alternativa.webp", 
+      "moc-044-modelo.webp",     
+    ]
+  },
+  {
+    id: "moc-045",
+    name: "Mochila Con Argollas",
+    description: "Mochila artesanal con tejido detallado y argollas decorativas que aportan un estilo moderno y original.",
+    price: 165000, // Escribe el precio en pesos colombianos, por ejemplo: 250000
+    category: "argollas", // recamadas | tela | lentejuela | religiosa | arahuaca | mostacilla | argollas | cuero
+    color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
+    available: true,
+    images: [
+      "moc-045-principal.webp",
+      "moc-045-alternativa.webp", 
+      "moc-045-modelo.webp",     
+    ]
+  },
+  {
+    id: "moc-046",
+    name: "Mochila Con Argollas",
+    description: "Mochila artesanal con tejido detallado y argollas decorativas que aportan un estilo moderno y original.",
+    price: 165000, // Escribe el precio en pesos colombianos, por ejemplo: 250000
+    category: "argollas", // recamadas | tela | lentejuela | religiosa | arahuaca | mostacilla | argollas | cuero
+    color: "marron", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
+    available: true,
+    images: [
+      "moc-046-principal.webp",
+      "moc-046-alternativa.webp", 
+      "moc-046-modelo.webp",     
+    ]
+  },
+   {
+    id: "moc-047",
+    name: "Mochila Con Perlas Dorada",
+    description: "Mochila artesanal con tejido detallado y argollas decorativas que aportan un estilo moderno y original.",
+    price: 330000, // Escribe el precio en pesos colombianos, por ejemplo: 250000
+    category: "argollas", // recamadas | tela | lentejuela | religiosa | arahuaca | mostacilla | argollas | cuero
+    color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
+    available: true,
+    images: [
+      "moc-047-principal.webp",
+      "moc-047-alternativa.webp", 
+      "moc-047-modelo1.webp",  
+      "moc-047-modelo2.webp",   
+    ]
+  },
+   {
+    id: "moc-048",
+    name: "Mochila Con Lentejuelas",
+    description: "Mochila artesanal con tejido detallado y argollas decorativas que aportan un estilo moderno y original.",
+    price: 330000, // Escribe el precio en pesos colombianos, por ejemplo: 250000
+    category: "lentejuela", // recamadas | tela | lentejuela | religiosa | arahuaca | mostacilla | argollas | cuero
+    color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
+    available: true,
+    images: [
+      "moc-048-principal.webp",
+      "moc-048-alternativa.webp", 
+      "moc-048-modelo1.webp",
+      "moc-048-modelo2.webp",     
+    ]
+  },
+   {
+    id: "moc-049",
+    name: "Mochila Recamada Con Flores y Perlas",
+    description: "Mochila artesanal con delicadas flores recamadas y perlas que aportan elegancia y encanto.",
+    price: 225000, // Escribe el precio en pesos colombianos, por ejemplo: 250000
+    category: "recamadas", // recamadas | tela | lentejuela | religiosa | arahuaca | mostacilla | argollas | cuero
+    color: "negro", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
+    available: true,
+    images: [
+      "moc-049-principal.webp",
+      "moc-049-alternativa.webp", 
+      "moc-049-modelo.webp",    
+    ]
+  },
+   {
+    id: "moc-050",
+    name: "Mochila Recamada Con Flores y Perlas",
+    description: "Mochila artesanal con delicadas flores recamadas y perlas que aportan elegancia y encanto.",
+    price: 225000, // Escribe el precio en pesos colombianos, por ejemplo: 250000
+    category: "recamadas", // recamadas | tela | lentejuela | religiosa | arahuaca | mostacilla | argollas | cuero
+    color: "beige", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
+    available: true,
+    images: [
+      "moc-050-principal.webp",
+      "moc-050-alternativa.webp", 
+      "moc-050-modelo.webp",   
+    ]
+  },
+   {
+    id: "moc-051",
+    name: "Mochila Recamada Con Flores y Perlas",
+    description: "Mochila artesanal con delicadas flores recamadas y perlas que aportan elegancia y encanto.",
+    price: 225000, // Escribe el precio en pesos colombianos, por ejemplo: 250000
+    category: "recamadas", // recamadas | tela | lentejuela | religiosa | arahuaca | mostacilla | argollas | cuero
+    color: "miel", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
+    available: true,
+    images: [
+      "moc-051-principal.webp",
+      "moc-051-alternativa.webp", 
+      "moc-051-modelo.webp",     
+    ]
+  },
+   {
+    id: "moc-052",
+    name: "Mochila Arahuaca Con Cuero",
+    description: "Mochila arahuaca con detalles en cuero que combinan tradición artesanal, resistencia y estilo auténtico.",
+    price: 225000, // Escribe el precio en pesos colombianos, por ejemplo: 250000
+    category: "lentejuela", // recamadas | tela | lentejuela | religiosa | arahuaca | mostacilla | argollas | cuero
+    color: "miel", // beige | rosado | azul | negro | marron | blanco | gris | verde | amarillo | plateado | multicolor | miel
+    available: true,
+    images: [
+      "moc-052-principal.webp",
+      "moc-052-alternativa.webp", 
+      "moc-052-modelo1.webp",
+      "moc-052-modelo2.webp",     
+    ]
+  },
 ];

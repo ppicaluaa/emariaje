@@ -225,31 +225,100 @@ body.cart-open {
   line-height: 1.6;
 }
 
+
+/* ============================================================
+   BOTONES DEL CARRITO - EMARIAJES
+   ============================================================ */
+
+/* Estilo base */
 .cart-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   width: 100%;
-  min-height: 44px;
+  min-height: 54px;
+
   margin-top: 10px;
   padding: 12px 16px;
-  border-radius: 4px;
-  font: inherit;
+
+  border: 1px solid transparent;
+  border-radius: 5px;
+
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+
+  appearance: none;
+  -webkit-appearance: none;
+
   cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
-.cart-button--primary {
-  border: 1px solid #684a3d;
-  background: #684a3d;
-  color: white;
+/* ------------------------------------------------------------
+   BOTÓN PRINCIPAL: CONTINUAR AL PAGO
+   ------------------------------------------------------------ */
+
+.cart-drawer .cart-button--primary {
+  border-color: #b09b8e;
+  background-color: #b09b8e;
+  color: #ffffff;
 }
 
-.cart-button--primary:disabled {
-  opacity: 0.55;
+/* Mantener apariencia definida aunque esté deshabilitado */
+.cart-drawer .cart-button--primary:disabled {
+  opacity: 1;
+  background-color: #b09b8e;
+  border-color: #b09b8e;
+  color: #ffffff;
   cursor: not-allowed;
 }
 
-.cart-button--secondary {
+/* Cuando esté habilitado */
+.cart-drawer .cart-button--primary:not(:disabled):hover {
+  background-color: #684a3d;
+  border-color: #684a3d;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ------------------------------------------------------------
+   BOTÓN SECUNDARIO: VACIAR CARRITO
+   ------------------------------------------------------------ */
+
+.cart-drawer .cart-button--secondary {
   border: 1px solid #d9c8bc;
-  background: transparent;
+  background-color: #fffaf6;
   color: #684a3d;
+}
+
+/* Al pasar el cursor */
+.cart-drawer .cart-button--secondary:hover {
+  background-color: #f3e9e2;
+  border-color: #684a3d;
+  color: #684a3d;
+}
+
+/* Al pulsar */
+.cart-drawer .cart-button--secondary:active {
+  background-color: #eadbd1;
+  border-color: #684a3d;
+  color: #684a3d;
+  transform: scale(0.99);
+}
+
+/* Accesibilidad: indicador de enfoque */
+.cart-drawer .cart-button:focus-visible {
+  outline: 2px solid #98745f;
+  outline-offset: 3px;
 }
 
 .cart-empty {
@@ -283,3 +352,165 @@ body.cart-open {
     transition: none;
   }
 }
+
+
+/* ============================================================
+   MODAL DE CONFIRMACIÓN - EMARIAJES
+   ============================================================ */
+
+.cart-confirm-modal[hidden] {
+  display: none !important;
+}
+
+.cart-confirm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: grid;
+  place-items: center;
+
+  padding: 20px;
+
+  background: rgba(35, 25, 20, 0.58);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.cart-confirm-modal.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Caja central */
+
+.cart-confirm-modal__content {
+  width: min(100%, 420px);
+  padding: 35px 30px;
+
+  background: #fff;
+  border-radius: 18px;
+
+  text-align: center;
+
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.20);
+
+  transform: translateY(15px) scale(.97);
+
+  transition: transform 0.25s ease;
+}
+
+.cart-confirm-modal.is-visible .cart-confirm-modal__content {
+  transform: translateY(0) scale(1);
+}
+
+/* Icono */
+
+.cart-confirm-modal__icon {
+  width: 65px;
+  height: 65px;
+
+  margin: 0 auto 18px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: #f5e9e2;
+  color: #80513e;
+
+  font-size: 1.7rem;
+}
+
+/* Título */
+
+.cart-confirm-modal__content h2 {
+  margin: 0 0 12px;
+
+  color: #6b4636;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* Mensaje */
+
+.cart-confirm-modal__content p {
+  margin: 0 auto 25px;
+  max-width: 320px;
+
+  color: #74675f;
+
+  font-size: .88rem;
+  line-height: 1.7;
+}
+
+/* Botones */
+
+.cart-confirm-modal__actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cart-confirm-modal__actions button {
+  min-height: 46px;
+  padding: 0 20px;
+
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.cart-confirm-modal__cancel {
+  border: 1px solid #dfcfc5;
+  background: #fff;
+  color: #6b4636;
+}
+
+.cart-confirm-modal__cancel:hover {
+  background: #f8f2ee;
+}
+
+.cart-confirm-modal__accept {
+  border: 1px solid #6b4636;
+  background: #6b4636;
+  color: #fff;
+}
+
+.cart-confirm-modal__accept:hover {
+  background: #80513e;
+}
+
+.cart-confirm-modal__actions button:active {
+  transform: scale(.97);
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 480px) {
+  .cart-confirm-modal__content {
+    padding: 30px 20px;
+  }
+
+  .cart-confirm-modal__actions {
+    flex-direction: column-reverse;
+  }
+
+  .cart-confirm-modal__actions button {
+    width: 100%;
+  }
+}
+

@@ -18,6 +18,12 @@
 
   <!-- Iconos de Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <!-- CSS principal de EMARIAJES -->
+  <link rel="stylesheet" href="../src/css/main.css">
+
+  <!-- CSS específico del catálogo -->
+  <link rel="stylesheet" href="../src/css/pages/productos.css">
 </head>
 <body class="catalog-page">  
 
@@ -38,8 +44,13 @@
         </div>
       </a>
 
+      <!-- Botón para abrir/cerrar el menú en dispositivos móviles -->
+         <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+             <i class="fa-solid fa-bars"></i>
+         </button>
+
        <!-- Enlaces de navegación entre las secciones del sitio -->
-      <nav class="nav" aria-label="Navegación principal">
+      <nav class="nav" id="mainNav" aria-label="Navegación principal">
         <a href="../index.html" class="nav__link">Inicio</a>
          <a href="./productos.html" class="nav__link active" aria-current="page">Productos</a>
         <a href="../#historia" class="nav__link">Nuestra historia</a>       
@@ -83,7 +94,7 @@
       <p>Diseños artesanales que cuentan historias, elaborados con amor, tradición y el talento de nuestras manos.</p>
     </div>
 
-    <img class="products-hero__image" src="/images/products/mochilas/moc-005-principal.jpg"
+    <img class="products-hero__image" src="/images/products/mochilas/moc-005-principal.webp"
       alt="Mochila artesanal de EMARIAJES">
   </section>
 
@@ -379,6 +390,17 @@
       </a>
     </div>
   </section>
+
+  <!-- Botón flotante de WhatsApp -->
+    <a
+        class="whatsapp-float"
+        href="https://wa.me/573000052793?text=Hola%20Emariaje,%20quiero%20información."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar a Emariajes por WhatsApp"
+    >
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
   <!-- Carga la lógica JavaScript del catálogo -->
   <script type="module" src="/src/js/pages/productos.js"></script>

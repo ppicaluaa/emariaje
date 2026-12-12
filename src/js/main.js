@@ -1,4 +1,3 @@
-import "../css/main.css";
 import { products } from "./pages/productos-data.js";
 import { addToCart } from "./components/carrito.js";
 import { initCartUI } from "./components/carrito-ui.js";
