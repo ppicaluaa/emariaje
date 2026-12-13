@@ -1,6 +1,7 @@
-import { products } from "./pages/productos-data.js";
+import { products } from "./data/productos-data.js";
 import { addToCart } from "./components/carrito.js";
 import { initCartUI } from "./components/carrito-ui.js";
+import { initNavigation } from "./components/navigation.js";
 
 
 /* ============================================================
@@ -22,61 +23,11 @@ import { initCartUI } from "./components/carrito-ui.js";
 initCartUI();
 
 
-/* ============================================================
-   1. MENÚ RESPONSIVE
-   ============================================================ */
+// Inicializar navegación responsive.
+initNavigation();
 
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
-
-if (menuToggle && mainNav) {
-
-    menuToggle.addEventListener("click", () => {
-
-        const menuIsOpen = mainNav.classList.toggle("nav--open");
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            menuIsOpen
-        );
-
-        const icon = menuToggle.querySelector("i");
-
-        if (icon) {
-            icon.classList.toggle("fa-bars", !menuIsOpen);
-            icon.classList.toggle("fa-xmark", menuIsOpen);
-        }
-    });
-}
-
-
-/* ============================================================
-   2. CERRAR EL MENÚ AL SELECCIONAR UNA OPCIÓN
-   ============================================================ */
-
+// Obtener los enlaces de navegación.
 const navLinks = document.querySelectorAll(".nav__link");
-
-navLinks.forEach((link) => {
-
-    link.addEventListener("click", () => {
-
-        if (mainNav) {
-            mainNav.classList.remove("nav--open");
-        }
-
-        if (menuToggle) {
-            menuToggle.setAttribute("aria-expanded", "false");
-
-            const icon = menuToggle.querySelector("i");
-
-            if (icon) {
-                icon.classList.remove("fa-xmark");
-                icon.classList.add("fa-bars");
-            }
-        }
-    });
-
-});
 
 
 /* ============================================================

@@ -514,3 +514,131 @@ body.cart-open {
   }
 }
 
+
+/* ==========================================
+   FORMULARIO DE DATOS DEL COMPRADOR
+   ========================================== */
+
+.checkout-form {
+  padding: 8px 2px 20px;
+}
+
+.checkout-form h3 {
+  margin: 0 0 8px;
+  color: #3e302b;
+  font-size: 21px;
+}
+
+.checkout-form__intro {
+  margin: 0 0 22px;
+  color: #76665e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.checkout-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.checkout-field label {
+  color: #4a3932;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.checkout-field input,
+.checkout-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid #d9ccc4;
+  border-radius: 7px;
+  background: #fff;
+  color: #3e302b;
+  font: inherit;
+  font-size: 14px;
+}
+
+.checkout-field textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+.checkout-field input:focus,
+.checkout-field textarea:focus {
+  outline: 2px solid rgba(176, 155, 142, .35);
+  border-color: #b09b8e;
+}
+
+.checkout-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0 12px;
+  padding: 13px;
+  border-radius: 8px;
+  background: #f7f0eb;
+}
+
+.checkout-consent input {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  margin-top: 3px;
+  accent-color: #8b6e60;
+}
+
+.checkout-consent label {
+  color: #55463f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.checkout-consent a {
+  color: #8b6555;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.checkout-form__required {
+  margin: 10px 0 15px;
+  color: #76665e;
+  font-size: 11px;
+}
+
+.checkout-success {
+  padding: 25px 8px;
+  text-align: center;
+}
+
+.checkout-success > i {
+  color: #64866b;
+  font-size: 38px;
+}
+
+.checkout-success h3 {
+  color: #3e302b;
+  font-size: 20px;
+}
+
+.checkout-success p {
+  color: #76665e;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .checkout-form h3 {
+    font-size: 19px;
+  }
+
+  .checkout-field input,
+  .checkout-field textarea {
+    font-size: 16px;
+  }
+}
+

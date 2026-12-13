@@ -1,6 +1,7 @@
-import { products } from "./productos-data.js";
+import { products } from "../data/productos-data.js";
 import { addToCart } from "../components/carrito.js";
 import { initCartUI } from "../components/carrito-ui.js";
+import { initNavigation } from "../components/navigation.js";
 
 const BASE = import.meta.env.BASE_URL;
 const IMAGE_ROOT = `${BASE}images/products/mochilas/`;
@@ -305,32 +306,4 @@ filtersToggle?.addEventListener("click", () => {
 
 render();
 initCartUI();
-
-// Menú de navegación responsive
-const menuToggle = document.querySelector("#menuToggle");
-const mainNav = document.querySelector("#mainNav");
-
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("nav--open");
-
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute(
-      "aria-label",
-      isOpen ? "Cerrar menú" : "Abrir menú"
-    );
-
-    menuToggle.innerHTML = isOpen
-      ? '<i class="fa-solid fa-xmark"></i>'
-      : '<i class="fa-solid fa-bars"></i>';
-  });
-
-  mainNav.querySelectorAll(".nav__link").forEach((link) => {
-    link.addEventListener("click", () => {
-      mainNav.classList.remove("nav--open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Abrir menú");
-      menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-    });
-  });
-}
+initNavigation();

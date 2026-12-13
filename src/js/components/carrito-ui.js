@@ -118,6 +118,10 @@ export function initCartUI() {
   let pendingCartAction = null;
   let previousFocus = null;
 
+  // Datos del comprador durante el proceso actual de compra.
+  // Todavía no se envían ni se almacenan en el navegador.
+  let checkoutData = null;
+
 
   // Abrir el modal de confirmación
   function openConfirm({
@@ -285,11 +289,9 @@ export function initCartUI() {
     <button
         class="cart-button cart-button--primary"
         type="button"
-        data-cart-checkout
-        disabled
-        title="Próximamente"
+        data-cart-checkout        
     >
-        Continuar al pago
+        Continuar con los datos de entrega
     </button>
 
     <button
@@ -301,6 +303,241 @@ export function initCartUI() {
     </button>
     `;
   }
+
+  function renderCheckoutForm() {
+  itemsContainer.innerHTML = `
+    <section class="checkout-form">
+      <h3>Datos para tu pedido</h3>
+
+      <p class="checkout-form__intro">
+        Necesitamos estos datos para gestionar tu compra y coordinar la entrega.
+      </p>
+
+      <form id="checkoutForm">
+        <div class="checkout-field">
+          <label for="customerName">Nombre completo *</label>
+          <input
+            id="customerName"
+            name="name"
+            type="text"
+            autocomplete="name"
+            maxlength="100"
+            required
+          >
+        </div>
+
+        <div class="checkout-field">
+          <label for="customerEmail">Correo electrónico *</label>
+          <input
+            id="customerEmail"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="150"
+            required
+          >
+        </div>
+
+        <div class="checkout-field">
+          <label for="customerPhone">Teléfono celular *</label>
+          <input
+            id="customerPhone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            inputmode="tel"
+            placeholder="+57 300 000 0000"
+            maxlength="20"
+            required
+          >
+        </div>
+
+        <div class="checkout-field">
+          <label for="customerAddress">Dirección de entrega *</label>
+          <input
+            id="customerAddress"
+            name="address"
+            type="text"
+            autocomplete="street-address"
+            maxlength="180"
+            required
+          >
+        </div>
+
+        <div class="checkout-field">
+          <label for="customerCity">Ciudad o municipio *</label>
+          <input
+            id="customerCity"
+            name="city"
+            type="text"
+            autocomplete="address-level2"
+            maxlength="80"
+            required
+          >
+        </div>
+
+        <div class="checkout-field">
+          <label for="customerDepartment">Departamento *</label>
+          <input
+            id="customerDepartment"
+            name="department"
+            type="text"
+            autocomplete="address-level1"
+            maxlength="80"
+            required
+          >
+        </div>
+
+        <div class="checkout-field">
+          <label for="customerReference">
+            Indicaciones adicionales (opcional)
+          </label>
+          <textarea
+            id="customerReference"
+            name="reference"
+            rows="3"
+            maxlength="250"
+            placeholder="Barrio, punto de referencia u otra indicación"
+          ></textarea>
+        </div>
+
+        <div class="checkout-consent">
+          <input
+            id="dataAuthorization"
+            name="dataAuthorization"
+            type="checkbox"
+            required
+          >
+
+          <label for="dataAuthorization">
+            Autorizo a Emariajes S.A.S. para tratar mis datos personales
+            con el fin de gestionar mi pedido, el pago, la entrega y las
+            solicitudes relacionadas con mi compra. Declaro que he leído
+            la
+            <a href="${import.meta.env.BASE_URL}politica-datos.html" target="_blank" rel="noopener">
+              Política de tratamiento de datos personales
+            </a>.
+          </label>
+        </div>
+
+        <p class="checkout-form__required">
+          * Campos obligatorios.
+        </p>
+
+        <button class="cart-button cart-button--primary" type="submit">
+          Guardar datos y continuar
+        </button>
+
+        <button
+          class="cart-button cart-button--secondary"
+          type="button"
+          data-checkout-back
+        >
+          Volver al carrito
+        </button>
+      </form>
+    </section>
+  `;
+
+  footer.innerHTML = `
+    <div class="cart-total">
+      <span>Total de tu pedido</span>
+      <strong>${formatCurrency(getCartTotal() + SHIPPING_COST)}</strong>
+    </div>
+  `;
+}
+
+  // Mostrar formulario al pulsar continuar
+  drawer.addEventListener("click", (event) => {
+  const checkoutButton = event.target.closest("[data-cart-checkout]");
+  const backButton = event.target.closest("[data-checkout-back]");
+
+  if (checkoutButton) {
+    if (getCart().length === 0) return;
+
+    renderCheckoutForm();
+    itemsContainer.querySelector("#customerName").focus();
+    return;
+  }
+
+  if (backButton) {
+    renderCart();
+  }
+});
+
+// Validar y capturar los datos del comprador
+drawer.addEventListener("submit", (event) => {
+  if (event.target.id !== "checkoutForm") return;
+
+  event.preventDefault();
+
+  const form = event.target;
+
+  if (!form.reportValidity()) return;
+
+  if (getCart().length === 0) {
+    renderCart();
+    return;
+  }
+
+  const formData = new FormData(form);
+
+  checkoutData = {
+    name: formData.get("name").trim(),
+    email: formData.get("email").trim(),
+    phone: formData.get("phone").trim(),
+    address: formData.get("address").trim(),
+    city: formData.get("city").trim(),
+    department: formData.get("department").trim(),
+    reference: formData.get("reference").trim(),
+    dataAuthorization: formData.get("dataAuthorization") === "on"
+  };
+
+  // En esta etapa solo verificamos que la autorización esté marcada.
+  if (!checkoutData.dataAuthorization) {
+    form.querySelector("#dataAuthorization").focus();
+    return;
+  }
+
+  itemsContainer.innerHTML = `
+    <section class="checkout-success">
+      <i class="fa-solid fa-circle-check"></i>
+      <h3>Datos registrados en esta sesión</h3>
+      <p>
+        Hemos validado los datos de entrega. El siguiente paso será
+        conectar el proceso de pago seguro.
+      </p>
+      <p>
+        <strong>Nombre:</strong> ${escapeHtml(checkoutData.name)}
+      </p>
+      <p>
+        <strong>Correo:</strong> ${escapeHtml(checkoutData.email)}
+      </p>
+      <p>
+        <strong>Dirección:</strong> ${escapeHtml(checkoutData.address)},
+        ${escapeHtml(checkoutData.city)},
+        ${escapeHtml(checkoutData.department)}
+      </p>
+      <button
+        type="button"
+        class="cart-button cart-button--secondary"
+        data-checkout-back
+      >
+        Volver al carrito
+      </button>
+    </section>
+  `;
+
+  footer.innerHTML = `
+    <div class="cart-total">
+      <span>Total del pedido</span>
+      <strong>${formatCurrency(getCartTotal() + SHIPPING_COST)}</strong>
+    </div>
+    <p class="cart-shipping-note">
+      El pago con Wompi se habilitará en la siguiente etapa.
+    </p>
+  `;
+});
 
   cartButton.addEventListener("click", openCart);
 

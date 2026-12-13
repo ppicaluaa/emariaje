@@ -23,11 +23,13 @@ import "../../css/main.css";
 import "../../css/pages/producto.css";
 
 // Catálogo compartido con la página de productos.
-import { products } from "./productos-data.js";
+import { products } from "../data/productos-data.js";
 
 import { addToCart } from "../components/carrito.js";
 
 import { initCartUI } from "../components/carrito-ui.js";
+
+import { initNavigation } from "../components/navigation.js";
 
 
 /* ============================================================
@@ -435,6 +437,9 @@ initializeProductPage();
 // Inicializar el panel del carrito en la página de detalle.
 initCartUI();
 
+// Inicializar navegación responsive.
+initNavigation();
+
 
 /* ============================================================
    12. AGREGAR EL PRODUCTO AL CARRITO
@@ -453,9 +458,7 @@ if (addToCartButton) {
       addToCart(currentProduct);
 
     }
-
   });
-
 }
 
 /* ============================================================

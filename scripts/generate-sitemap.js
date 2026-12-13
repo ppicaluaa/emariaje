@@ -1,5 +1,5 @@
 import { writeFile } from "node:fs/promises";
-import { products } from "../src/js/pages/productos-data.js";
+import { products } from "../src/js/data/productos-data.js";
 
 // Dominio principal de EMARIAJES
 const SITE_URL = "https://emariajes.com";
