@@ -18,6 +18,12 @@ export default defineConfig({
           import.meta.dirname,
           'producto.html'
         ),
+
+        // Página de política de tratamiento de datos.
+        politica: resolve(
+          import.meta.dirname,
+          'politica-datos.html'
+        ),
       },
     },
   },
