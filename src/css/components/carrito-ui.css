@@ -231,7 +231,7 @@ body.cart-open {
    ============================================================ */
 
 /* Estilo base */
-.cart-button {
+.cart-drawer .cart-button {
   display: flex;
   align-items: center;
   justify-content: center;

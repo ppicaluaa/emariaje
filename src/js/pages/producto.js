@@ -16,12 +16,6 @@
    1. IMPORTACIÓN DE ESTILOS Y DATOS
    ============================================================ */
 
-// Estilos globales de EMARIAJES.
-import "../../css/main.css";
-
-// Estilos exclusivos de la página de detalle.
-import "../../css/pages/producto.css";
-
 // Catálogo compartido con la página de productos.
 import { products } from "../data/productos-data.js";
 
@@ -245,54 +239,63 @@ function renderProductInformation() {
  */
 function showImage(index) {
 
-  // Evita continuar si no hay fotografías disponibles.
   if (!currentProduct.images.length) {
     return;
   }
 
-  // Guarda la posición seleccionada.
   currentImageIndex = index;
 
-  // Obtiene el nombre del archivo de la fotografía actual.
   const imageName = currentProduct.images[currentImageIndex];
+  const imageUrl = getImageUrl(imageName);
 
-  // Actualiza la imagen principal.
-  mainImage.src = getImageUrl(imageName);
-
-  // Proporciona un texto alternativo descriptivo.
   mainImage.alt =
     `${currentProduct.name}, fotografía ${currentImageIndex + 1}`;
+
+  // Oculta la imagen mientras se carga la nueva fotografía.
+  mainImage.classList.remove("is-loaded");
 
   // Actualiza el contador.
   imageCounter.textContent =
     `${currentImageIndex + 1} / ${currentProduct.images.length}`;
 
-  // Resalta la miniatura correspondiente a la imagen actual.
+  // Actualiza las miniaturas.
   const thumbnails = thumbnailsContainer.querySelectorAll(
     ".product-gallery__thumbnail"
   );
 
   thumbnails.forEach((thumbnail, thumbnailIndex) => {
-
     const isActive = thumbnailIndex === currentImageIndex;
 
     thumbnail.classList.toggle("active", isActive);
-
-    thumbnail.setAttribute(
-      "aria-pressed",
-      String(isActive)
-    );
-
+    thumbnail.setAttribute("aria-pressed", String(isActive));
   });
 
-  // Deshabilita las flechas si solo hay una fotografía.
+  // Actualiza las flechas.
   const hasMultipleImages = currentProduct.images.length > 1;
 
   previousButton.disabled = !hasMultipleImages;
   nextButton.disabled = !hasMultipleImages;
 
-}
+  // Precarga la fotografía antes de mostrarla.
+  const imageLoader = new Image();
 
+  imageLoader.onload = () => {
+    // Evita mostrar una fotografía anterior si el usuario
+    // cambió rápidamente de imagen.
+    if (currentProduct.images[currentImageIndex] !== imageName) {
+      return;
+    }
+
+    mainImage.src = imageUrl;
+    mainImage.classList.add("is-loaded");
+  };
+
+  imageLoader.onerror = () => {
+    console.error("No se pudo cargar la fotografía:", imageUrl);
+  };
+
+  imageLoader.src = imageUrl;
+}
 
 /* ============================================================
    9. CREAR LAS MINIATURAS DE LA GALERÍA

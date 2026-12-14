@@ -33,6 +33,13 @@
 
   <!-- CSS principal de EMARIAJES -->
   <link rel="stylesheet" href="./src/css/main.css">
+
+  <!-- Estilos exclusivos del detalle del producto -->
+  <link rel="stylesheet" href="./src/css/pages/producto.css">
+
+  <!-- Precarga el logotipo para que esté disponible antes de que se renderice la cabecera -->
+  <link rel="preload" as="image" href="./images/brand/logo-emariajes.png"
+>
 </head>
 
 <body class="product-detail-page">
@@ -46,7 +53,14 @@
     <!-- Logo y nombre de la marca -->
     <a href="./index.html" class="logo" aria-label="EMARIAJES, inicio">
       <div class="logo__symbol">
-        <img src="./images/brand/logo-emariajes.png" alt="Logo de EMARIAJES">
+        <img 
+            src="./images/brand/logo-emariajes.png" 
+            alt="Logo de EMARIAJES"
+            width="48"
+            height="48"
+            fetchpriority="high"
+            decoding="async"
+        >
       </div>
 
       <div class="logo__text">

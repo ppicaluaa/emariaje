@@ -693,7 +693,7 @@
   border-radius: 7px;
   background: var(--color-brown, #6b4636);
   color: #fff;
-  font: 600 .61rem var(--font-body, "Montserrat", sans-serif);
+  font: 600 .65rem var(--font-body, "Montserrat", sans-serif);
   cursor: pointer;
   transition: background .2s, transform .2s;
 }

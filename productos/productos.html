@@ -24,6 +24,10 @@
 
   <!-- CSS específico del catálogo -->
   <link rel="stylesheet" href="../src/css/pages/productos.css">
+
+  <!-- Precarga el logotipo para evitar que aparezca el icono de imagen rota mientras carga -->
+<link rel="preload" as="image" href="../images/brand/logo-emariajes.png"
+>
 </head>
 <body class="catalog-page">  
 
@@ -36,7 +40,7 @@
       <!-- Logo con enlace a la página de inicio -->
       <a href="../index.html" class="logo" aria-label="EMARIAJES, inicio">
         <div class="logo__symbol">
-          <img src="./images/brand/logo-emariajes.png" alt="Logo de EMARIAJES">
+          <img src="../images/brand/logo-emariajes.png" alt="Logo de EMARIAJES" width="48" height="48" decoding="async">
         </div>
         <div class="logo__text">
           <strong>EMARIAJES</strong>

@@ -748,3 +748,15 @@
     border-bottom: 1px solid rgba(107, 70, 54, 0.08);
   }
 }
+
+/* Evita mostrar la imagen antes de que esté cargada */
+#productMainImage {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+#productMainImage.is-loaded {
+  visibility: visible;
+  opacity: 1;
+}
