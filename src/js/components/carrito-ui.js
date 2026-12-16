@@ -465,79 +465,117 @@ export function initCartUI() {
   }
 });
 
-// Validar y capturar los datos del comprador
-drawer.addEventListener("submit", (event) => {
-  if (event.target.id !== "checkoutForm") return;
 
-  event.preventDefault();
+  // Validar los datos del comprador e iniciar el pago con Wompi.
+  let paymentInProgress = false;
 
-  const form = event.target;
+  drawer.addEventListener("submit", async (event) => {
+    if (event.target.id !== "checkoutForm") return;
 
-  if (!form.reportValidity()) return;
+    event.preventDefault();
 
-  if (getCart().length === 0) {
-    renderCart();
-    return;
-  }
+    const form = event.target;
 
-  const formData = new FormData(form);
+    if (!form.reportValidity() || paymentInProgress) return;
 
-  checkoutData = {
-    name: formData.get("name").trim(),
-    email: formData.get("email").trim(),
-    phone: formData.get("phone").trim(),
-    address: formData.get("address").trim(),
-    city: formData.get("city").trim(),
-    department: formData.get("department").trim(),
-    reference: formData.get("reference").trim(),
-    dataAuthorization: formData.get("dataAuthorization") === "on"
-  };
+    const cart = getCart();
 
-  // En esta etapa solo verificamos que la autorización esté marcada.
-  if (!checkoutData.dataAuthorization) {
-    form.querySelector("#dataAuthorization").focus();
-    return;
-  }
+    if (cart.length === 0) {
+      renderCart();
+      return;
+    }
 
-  itemsContainer.innerHTML = `
-    <section class="checkout-success">
-      <i class="fa-solid fa-circle-check"></i>
-      <h3>Datos registrados en esta sesión</h3>
-      <p>
-        Hemos validado los datos de entrega. El siguiente paso será
-        conectar el proceso de pago seguro.
-      </p>
-      <p>
-        <strong>Nombre:</strong> ${escapeHtml(checkoutData.name)}
-      </p>
-      <p>
-        <strong>Correo:</strong> ${escapeHtml(checkoutData.email)}
-      </p>
-      <p>
-        <strong>Dirección:</strong> ${escapeHtml(checkoutData.address)},
-        ${escapeHtml(checkoutData.city)},
-        ${escapeHtml(checkoutData.department)}
-      </p>
-      <button
-        type="button"
-        class="cart-button cart-button--secondary"
-        data-checkout-back
-      >
-        Volver al carrito
-      </button>
-    </section>
-  `;
+    const formData = new FormData(form);
 
-  footer.innerHTML = `
-    <div class="cart-total">
-      <span>Total del pedido</span>
-      <strong>${formatCurrency(getCartTotal() + SHIPPING_COST)}</strong>
-    </div>
-    <p class="cart-shipping-note">
-      El pago con Wompi se habilitará en la siguiente etapa.
-    </p>
-  `;
-});
+    checkoutData = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
+      address: String(formData.get("address") || "").trim(),
+      city: String(formData.get("city") || "").trim(),
+      department: String(formData.get("department") || "").trim(),
+      reference: String(formData.get("reference") || "").trim(),
+      dataAuthorization:
+        formData.get("dataAuthorization") === "on"
+    };
+
+    if (!checkoutData.dataAuthorization) {
+      form.querySelector("#dataAuthorization").focus();
+      return;
+    }
+
+    const submitButton = form.querySelector(
+      'button[type="submit"]'
+    );
+
+    paymentInProgress = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Preparando pago...";
+
+    try {
+      const response = await fetch(
+        "/.netlify/functions/create-payment",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            items: cart.map((item) => ({
+              id: item.id,
+              quantity: item.quantity
+            })),
+            customer: checkoutData
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || "No fue posible preparar el pago."
+        );
+      }
+
+      if (!result.checkoutUrl || !result.reference) {
+        throw new Error("La respuesta del servidor no es válida.");
+      }
+
+      // Conserva temporalmente los datos para recuperarlos
+      // cuando el comprador regrese desde Wompi.
+      sessionStorage.setItem(
+        "emariajes-pending-order",
+        JSON.stringify({
+          reference: result.reference,
+          customer: checkoutData,
+          items: cart.map((item) => ({
+            id: item.id,
+            quantity: item.quantity
+          })),
+          createdAt: new Date().toISOString()
+        })
+      );
+
+      window.location.assign(result.checkoutUrl);
+
+    } catch (error) {
+      console.error("Error al iniciar el pago:", error);
+
+      paymentInProgress = false;
+      submitButton.disabled = false;
+      submitButton.textContent = "Guardar datos y continuar";
+
+      const errorMessage = document.createElement("p");
+      errorMessage.className = "checkout-form__error";
+      errorMessage.setAttribute("role", "alert");
+      errorMessage.textContent =
+        error.message || "Ocurrió un error al conectar con Wompi.";
+
+      form.querySelector(".checkout-form__error")?.remove();
+      submitButton.before(errorMessage);
+    }
+  });
 
   cartButton.addEventListener("click", openCart);
 
