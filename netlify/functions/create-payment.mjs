@@ -126,10 +126,17 @@ export const handler = async (event) => {
     const reference = `EM-${randomUUID()}`;
 
     const signature = createHash("sha256")
-      .update(
-        `${reference}${amountInCents}COP${integritySecret}`
-      )
+      .update(`${reference}${amountInCents}COP${integritySecret}`)
       .digest("hex");
+
+    console.log("DIAGNÓSTICO WOMPI:", {
+        reference,
+        amountInCents,
+        currency: "COP",
+        publicKeyPrefix: publicKey.slice(0, 8),
+        signature,
+        signatureLength: signature.length
+    });
 
     const checkoutUrl = new URL("https://checkout.wompi.co/p/");
 
