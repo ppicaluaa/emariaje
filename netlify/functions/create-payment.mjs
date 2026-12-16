@@ -152,12 +152,7 @@ export const handler = async (event) => {
       "customer-data:full-name",
       customer.name.trim()
     );
-    checkoutUrl.searchParams.set(
-      "customer-data:phone-number",
-      customer.phone.trim()
-    );
-
-
+    
     // Prefijo telefónico de Colombia.
     const phoneNumber = customer.phone.replace(/\D/g, "");
     const normalizedPhone = phoneNumber.startsWith("57")
